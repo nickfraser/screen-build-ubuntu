@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+	install -d -m 1777 /run/screen
+	chown root:root /run/screen
+	chmod 1777 /run/screen
+fi
+
+#DEBHELPER#
+
+exit 0

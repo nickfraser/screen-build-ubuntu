@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--enable-pam \
+		--enable-utmp \
+		--enable-socket-dir=/run/screen \
+		--with-system_screenrc=/etc/screenrc \
+		--disable-telnet
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	install -Dm0755 screen debian/screen/usr/bin/screen
+	install -Dm0644 etc/etcscreenrc debian/screen/etc/screenrc
+	install -d debian/screen/usr/share/screen/utf8encodings
+	install -m0644 utf8encodings/?? debian/screen/usr/share/screen/utf8encodings/

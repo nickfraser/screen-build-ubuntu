@@ -1,0 +1,6 @@
+.git/
+.ocs/
+dist/
+*.deb
+*.log
+*.swp
